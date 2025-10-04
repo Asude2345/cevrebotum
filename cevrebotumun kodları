@@ -1,0 +1,57 @@
+import discord
+from discord.ext import commands
+import random
+
+description = '''An example bot to showcase the discord.ext.commands extension
+module.
+
+There are a number of utility commands being showcased here.'''
+
+intents = discord.Intents.default()
+intents.members = True
+intents.message_content = True
+
+bot = commands.Bot(command_prefix='?', description=description, intents=intents)
+
+
+@bot.event
+async def on_ready():
+    print(f'Logged in as {bot.user} (ID: {bot.user.id})')
+    print('------')
+
+
+
+
+
+
+# GERİ DÖNÜŞÜM komutu
+@bot.command()
+async def geridonusum(ctx, *, item: str):
+    await ctx.send(f"♻️ {item} geri dönüşüme kazandırıldı! Doğayı koruduğun için teşekkürler 🌍")
+
+# KİRLİLİK komutu - rastgele bilgi verir
+@bot.command()
+async def kirlilik(ctx):
+    bilgiler = [
+        "🌫️ Hava kirliliği her yıl milyonlarca insanın sağlığını tehdit ediyor.",
+        "🌊 Plastik atıkların %80'i okyanuslara ulaşıyor.",
+        "🚯 Bir plastik şişe doğada 400 yıl boyunca yok olmadan kalabilir.",
+        "🌳 Geri dönüşüm, ormanların kesilmesini önler.",
+        "🔥 Çöplerin yakılması havaya zararlı gazlar salar."
+    ]
+    await ctx.send(random.choice(bilgiler))
+
+# TEMİZLİK komutu - motive edici mesaj
+@bot.command()
+async def temizlik(ctx):
+    mesajlar = [
+        "🧹 Temiz bir çevre, sağlıklı bir gelecek demektir.",
+        "🌍 Doğa bizim evimizdir, temiz tutalım!",
+        "💧 Bir damla suyu bile israf etme.",
+        "♻️ Çöplerini geri dönüşüm kutusuna atmayı unutma!"
+    ]
+    await ctx.send(random.choice(mesajlar))
+
+
+
+    bot.run("tokeni ni yaz")
